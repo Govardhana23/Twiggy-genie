@@ -1,0 +1,45 @@
+{
+  "restaurants_count": 120,
+  "dishes_count": 3000,
+  "cities": [
+    "Bengaluru",
+    "Chennai",
+    "Delhi",
+    "Hyderabad",
+    "Mumbai",
+    "Pune"
+  ],
+  "cuisines": [
+    "Biryani",
+    "Chinese",
+    "Desserts",
+    "Healthy",
+    "North Indian",
+    "Seafood",
+    "South Indian",
+    "Street Food"
+  ],
+  "allergens": [
+    "dairy",
+    "egg",
+    "gluten",
+    "peanut",
+    "shellfish",
+    "soy",
+    "tree_nut"
+  ],
+  "closed_restaurants": [
+    "R013",
+    "R026",
+    "R039",
+    "R052",
+    "R065",
+    "R078",
+    "R091",
+    "R104",
+    "R117"
+  ],
+  "jain_dishes_count": 768,
+  "json_csv_reconciled": true,
+  "source_used": "json"
+}

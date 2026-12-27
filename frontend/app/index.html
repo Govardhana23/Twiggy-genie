@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Twiggy Genie — AI Food Discovery & Ordering</title>
+  <link rel="stylesheet" href="/static/app/styles.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="brand-badge">TG</span>
+      <span>Twiggy Genie</span>
+    </div>
+    <div class="header-actions">
+      <span id="userBadge" class="pill">Not signed in</span>
+      <button id="profileBtn" class="btn btn-secondary">Profile & Diet</button>
+      <button id="authBtn" class="btn">Sign In / Test Token</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Left: Restaurants & Menu -->
+    <section class="card">
+      <div class="card-header">
+        <span>Restaurants</span>
+        <select id="cityFilter">
+          <option value="">Profile City</option>
+          <option value="Bengaluru">Bengaluru</option>
+          <option value="Mumbai">Mumbai</option>
+          <option value="Delhi">Delhi</option>
+          <option value="Hyderabad">Hyderabad</option>
+          <option value="Chennai">Chennai</option>
+          <option value="Pune">Pune</option>
+        </select>
+      </div>
+      <div class="card-body" id="catalogPanel"></div>
+    </section>
+
+    <!-- Center: Streaming Genie Chat + Tool Traces -->
+    <section class="card">
+      <div class="card-header">
+        <span>Genie AI Assistant</span>
+        <button id="clearChatBtn" class="btn btn-secondary" style="padding:4px 8px;font-size:0.75rem;">New Chat</button>
+      </div>
+      <div class="card-body" id="chatMessages"></div>
+      <form class="chat-input-row" id="chatForm">
+        <input id="chatInput" type="text" placeholder="Ask Genie e.g. 'order something spicy under 300, no peanuts'..." autocomplete="off" />
+        <button class="btn" type="submit">Send</button>
+      </form>
+    </section>
+
+    <!-- Right: Cart & Order Tracking -->
+    <section class="card">
+      <div class="card-header">
+        <div class="tabs">
+          <button class="tab active" data-tab="cart">Cart</button>
+          <button class="tab" data-tab="orders">Orders</button>
+        </div>
+        <span id="cartCountPill" class="pill">0 items</span>
+      </div>
+      <div class="card-body" id="rightPanel"></div>
+    </section>
+  </main>
+
+  <!-- Auth Modal -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal">
+      <h3 style="margin-top:0;">Sign In or Quick Test Token</h3>
+      <div class="form-group"><label>Email</label><input id="authEmail" value="demo@example.com" /></div>
+      <div class="form-group"><label>Password (for Register/Login)</label><input id="authPassword" type="password" value="TwiggyPass123" /></div>
+      <div class="form-group"><label>City</label>
+        <select id="authCity">
+          <option>Bengaluru</option><option>Mumbai</option><option>Delhi</option>
+          <option>Hyderabad</option><option>Chennai</option><option>Pune</option>
+        </select>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;">
+        <button class="btn" id="doTestToken">Quick Test Token</button>
+        <button class="btn btn-secondary" id="doLogin">Login</button>
+        <button class="btn btn-secondary" id="doRegister">Register</button>
+        <button class="btn btn-secondary" id="closeAuth">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Profile Modal -->
+  <div class="modal-backdrop" id="profileModal">
+    <div class="modal">
+      <h3 style="margin-top:0;">Dietary Profile & Preferences</h3>
+      <div class="form-group"><label>Diet</label>
+        <select id="profDiet">
+          <option value="veg">Veg</option>
+          <option value="jain">Jain</option>
+          <option value="egg">Eggitarian</option>
+          <option value="nonveg">Non-Veg</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Allergens (comma-separated: peanut, dairy, gluten, soy, egg, shellfish, tree_nut)</label>
+        <input id="profAllergens" placeholder="e.g. peanut, dairy" />
+      </div>
+      <div class="form-group"><label>City</label>
+        <select id="profCity">
+          <option>Bengaluru</option><option>Mumbai</option><option>Delhi</option>
+          <option>Hyderabad</option><option>Chennai</option><option>Pune</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Delivery Address</label><input id="profAddress" /></div>
+      <div class="form-group"><label>Budget (₹)</label><input id="profBudget" type="number" /></div>
+      <div style="display:flex;gap:8px;margin-top:14px;">
+        <button class="btn" id="saveProfile">Save Profile</button>
+        <button class="btn btn-secondary" id="closeProfile">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/static/components/app.js"></script>
+</body>
+</html>
